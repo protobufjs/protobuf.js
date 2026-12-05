@@ -18,6 +18,10 @@ util.patterns = require("./util/patterns");
 
 var reservedRe = util.patterns.reservedRe;
 
+// A property name that can be appended to an identifier with dot notation. Names that start
+// with a digit or contain other characters must use bracket notation.
+var safePropRe = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
+
 /**
  * Node's fs module if available.
  * @type {Object.<string,*>}
@@ -95,7 +99,7 @@ util.isReserved = function isReserved(name) {
  * @returns {string} Safe accessor
  */
 util.safeProp = function safeProp(prop) {
-    if (!/^[$\w_]+$/.test(prop) || reservedRe.test(prop))
+    if (!safePropRe.test(prop) || reservedRe.test(prop))
         return "[" + JSON.stringify(prop) + "]";
     return "." + prop;
 };
