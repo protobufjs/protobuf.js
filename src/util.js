@@ -226,10 +226,15 @@ util.setProperty = function setProperty(dst, path, value, ifNotSet) {
         var part = path.shift();
         if (util.isUnsafeProperty(part))
             return dst;
+        // Only ever look at own properties, so that a path segment naming an
+        // inherited member (toString, hasOwnProperty, ...) cannot be traversed
+        // into or concatenated with.
+        var prevValue = Object.prototype.hasOwnProperty.call(dst, part)
+            ? dst[part]
+            : undefined;
         if (path.length > 0) {
-            dst[part] = setProp(dst[part] || {}, path, value);
+            dst[part] = setProp(prevValue || {}, path, value);
         } else {
-            var prevValue = dst[part];
             if (prevValue && ifNotSet)
                 return dst;
             if (prevValue)

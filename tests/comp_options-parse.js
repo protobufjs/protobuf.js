@@ -188,6 +188,26 @@ tape.test("Options", function (test) {
         test.end();
     });
 
+    test.test(test.name + " - option names shadowing inherited properties", function(test) {
+        var parsed;
+        try {
+            parsed = protobuf.parse(
+                "syntax = \"proto2\";" +
+                "message Test {" +
+                "  option (foo).toString.injected = \"x\";" +
+                "}"
+            );
+            test.is(Object.prototype.toString.injected, undefined, "should not pollute inherited properties");
+        } finally {
+            delete Object.prototype.toString.injected;
+        }
+
+        var type = parsed.root.lookupType("Test");
+        test.same(type.parsedOptions, [{ "(foo)": { toString: { injected: "x" } } }], "should nest the option value");
+        test.equal(type.options["(foo).toString.injected"], "x", "should keep the flat option key as a literal");
+        test.end();
+    });
+
     test.test(test.name + " - aggregate option special field names", function(test) {
         var root = protobuf.parse(
             "syntax = \"proto2\";" +
