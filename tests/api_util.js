@@ -151,6 +151,20 @@ tape.test("util", function(test) {
             Object.keys = objectKeys;
         }
 
+        try {
+            util.setProperty({}, "toString.test", "value");
+            test.is(Object.prototype.toString.test, undefined, "should not write through inherited properties");
+
+            util.setProperty({}, "hasOwnProperty.call", "value");
+            test.equal(typeof Object.prototype.hasOwnProperty.call, "function", "should not overwrite inherited methods");
+        } finally {
+            delete Object.prototype.toString.test;
+            delete Object.prototype.hasOwnProperty.call;
+        }
+
+        test.equal(util.setProperty({}, "toString", "value").toString, "value", "should not concatenate an inherited value");
+        test.same(util.setProperty({}, "toString.test", "value"), { toString: { test: "value" } }, "should nest below a path segment naming an inherited property");
+
         test.end();
     });
 
