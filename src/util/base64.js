@@ -101,8 +101,14 @@ base64.decode = function decode(string, buffer, offset) {
         t;     // temporary
     for (var i = 0; i < string.length;) {
         var c = string.charCodeAt(i++);
-        if (c === 61 && j > 1)
+        if (c === 61 && j > 1) {
+            // padding ends the input, so only further padding may follow. anything else would
+            // leave the destination short of base64.length bytes.
+            while (i < string.length)
+                if (string.charCodeAt(i++) !== 61)
+                    throw Error(invalidEncoding);
             break;
+        }
         if ((c = s64[c]) === undefined)
             throw Error(invalidEncoding);
         switch (j) {
