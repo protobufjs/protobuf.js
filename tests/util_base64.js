@@ -62,5 +62,17 @@ tape.test("base64", function(test) {
         test.same(buf, [ 251, 255 ], "should decode URL-safe base64");
     });
 
+    [ "YQ==YQ==", "YWJjZG==YQ==", "YWI=Y", "AA=ZZZZ" ].forEach(function(enc) {
+        test.throws(function() {
+            base64.decode(enc, new Array(base64.length(enc)), 0);
+        }, Error, "should throw if '" + enc + "' continues after the padding");
+    });
+
+    [ "", "YQ==", "YWI=", "YWJjZGVmZw==", "AQI", "-_8", "-_8=", "YQ======" ].forEach(function(enc) {
+        var len = base64.length(enc),
+            buf = new Array(len);
+        test.equal(base64.decode(enc, buf, 0), len, "should write base64.length('" + enc + "') bytes");
+    });
+
     test.end();
 });
