@@ -4,7 +4,7 @@ var path     = require("path"),
     minimist = require("minimist"),
     pkg      = require("./package.json"),
     util     = require("./util"),
-    glob     = require("glob"),
+    glob     = require("tinyglobby"),
     protobuf = require("protobufjs");
 
 var targets  = util.requireAll("./targets");
@@ -317,8 +317,8 @@ exports.main = function main(args, callback) {
 
     // Resolve glob expressions
     for (var i = 0; i < files.length;) {
-        if (glob.hasMagic(files[i])) {
-            var matches = glob.sync(files[i]);
+        if (glob.isDynamicPattern(files[i])) {
+            var matches = glob.globSync(files[i]);
             Array.prototype.splice.apply(files, [i, 1].concat(matches));
             i += matches.length;
         } else

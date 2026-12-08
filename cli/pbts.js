@@ -5,7 +5,7 @@ var child_process = require("child_process"),
     pkg      = require("./package.json"),
     minimist = require("minimist"),
     util     = require("./util"),
-    glob     = require("glob"),
+    glob     = require("tinyglobby"),
     tmp      = require("tmp");
 
 var color = util.color;
@@ -100,8 +100,8 @@ function run(options) {
 
     // Resolve glob expressions
     for (var i = 0; i < files.length;) {
-        if (glob.hasMagic(files[i])) {
-            var matches = glob.sync(files[i]);
+        if (glob.isDynamicPattern(files[i])) {
+            var matches = glob.globSync(files[i]);
             Array.prototype.splice.apply(files, [i, 1].concat(matches));
             i += matches.length;
         } else
