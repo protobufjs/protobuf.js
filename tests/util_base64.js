@@ -42,6 +42,17 @@ tape.test("base64", function(test) {
         base64.decode("Y", buf, 0);
     }, Error, "should throw if string is truncated");
 
+    [ "AA==AAAA", "AAA=AAAA", "AA=A", "AA==A" ].forEach(function(enc) {
+        test.throws(function() {
+            var buf = new Array(base64.length(enc));
+            base64.decode(enc, buf, 0);
+        }, Error, "should throw if '" + enc + "' continues after padding");
+    });
+
+    var overPadded = "YQ===", overPaddedBuf = new Array(base64.length(overPadded));
+    test.equal(base64.decode(overPadded, overPaddedBuf, 0), overPaddedBuf.length, "should accept extra trailing padding");
+    test.same(overPaddedBuf, [ 97 ], "should decode extra trailing padding to the reported length");
+
     test.equal(base64.test("teststr"), false, "should not detect ambiguous strings as base64 encoded");
 
     var unpadded = "AQI";

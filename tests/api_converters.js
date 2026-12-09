@@ -416,3 +416,22 @@ tape.test("converters - bytes field default with bytes = String", function(test)
 
     test.end();
 });
+
+tape.test("converters - non-canonical base64 bytes", function(test) {
+    var proto = "syntax = \"proto3\";\
+    message Bytes {\
+        bytes bytes_field = 1;\
+    }";
+    var Message = protobuf.parse(proto).root.lookupType("Bytes");
+
+    // base64.length counts the whole string while base64.decode used to stop at
+    // the padding, so the tail of the allocated buffer was never written
+    test.throws(function() {
+        Message.fromObject({ bytesField: "AA==" + "A".repeat(64) });
+    }, Error, "should reject base64 that continues after padding");
+
+    var message = Message.fromObject({ bytesField: "YWJj" });
+    test.same(Array.prototype.slice.call(message.bytesField), [ 97, 98, 99 ], "should still accept canonical base64");
+
+    test.end();
+});
