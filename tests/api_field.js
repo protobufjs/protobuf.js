@@ -88,6 +88,36 @@ tape.test("reflected fields", function(test) {
     test.end();
 });
 
+tape.test("field numbers", function(test) {
+
+    test.throws(function() {
+        new protobuf.Field("a", 0, "uint32");
+    }, TypeError, "should reject field number 0");
+
+    test.throws(function() {
+        new protobuf.Field("a", 536870912, "uint32");
+    }, TypeError, "should reject field numbers above 536870911");
+
+    test.throws(function() {
+        new protobuf.MapField("a", 536870912, "string", "string");
+    }, TypeError, "should reject out of range map field numbers");
+
+    test.doesNotThrow(function() {
+        new protobuf.Field("a", 536870911, "uint32");
+    }, "should accept the largest field number");
+
+    // 536870913 is 2^29 + 1, whose tag wraps to the tag of field number 1
+    test.throws(function() {
+        protobuf.parse("syntax = \"proto3\"; message M { string a = 1; string b = 536870913; }");
+    }, TypeError, "should reject out of range field numbers while parsing");
+
+    test.throws(function() {
+        protobuf.Field.fromJSON("b", { type: "string", id: 536870913 });
+    }, TypeError, "should reject out of range field numbers from a JSON descriptor");
+
+    test.end();
+});
+
 tape.test("feature resolution legacy proto3", function(test) {
     var json = {
         type: "string", id: 1000, extend: "Message"
