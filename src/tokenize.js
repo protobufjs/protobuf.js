@@ -9,7 +9,7 @@ var setCommentRe = /^ *[*/]+ */,
     setCommentAltRe = /^\s*\*?\/*/,
     setCommentSplitRe = /\n/g,
     whitespaceRe = /\s/,
-    unescapeRe = /\\([0-7]{1,3}|[xX][0-9a-fA-F]{1,2}|.?)/g;
+    unescapeRe = /\\([0-7]{1,3}|[xX][0-9a-fA-F]{1,2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|.?)/g;
 
 var unescapeMap = {
     "a": "\x07",
@@ -38,6 +38,12 @@ function unescape(str) {
             return String.fromCharCode(parseInt($1, 8) & 255);
         if (first === "x" || first === "X")
             return String.fromCharCode(parseInt($1.substring(1), 16));
+        if (first === "u")
+            return String.fromCharCode(parseInt($1.substring(1), 16));
+        if (first === "U") {
+            var codePoint = parseInt($1.substring(1), 16);
+            return codePoint <= 0x10FFFF ? String.fromCodePoint(codePoint) : "";
+        }
         switch ($1) {
             case "\\":
             case "":
