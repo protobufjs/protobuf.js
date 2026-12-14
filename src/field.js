@@ -21,6 +21,8 @@ var Type; // cyclic
 
 var ruleRe = /^(?:required|optional|repeated)$/;
 
+var maxFieldId = 536870911; // 2^29 - 1
+
 /**
  * Constructs a new message field instance. Note that {@link MapField|map fields} have their own class.
  * @name Field
@@ -84,8 +86,8 @@ function Field(name, id, type, rule, extend, options, comment) {
 
     ReflectionObject.call(this, name, options);
 
-    if (!util.isInteger(id) || id < 0)
-        throw TypeError("id must be a non-negative integer");
+    if (!util.isInteger(id) || id < 1 || id > maxFieldId)
+        throw TypeError("id must be an integer in the range 1 to " + maxFieldId);
 
     if (!util.isString(type))
         throw TypeError("type must be a string");
