@@ -12,6 +12,8 @@ tape.test("tokenize", function(test) {
         test.equal(tokenize.unescape("\\a\\b\\f\\v\\?\\'\\\""), "\x07\b\f\v?'\"", "should unescape single-character sequences");
         test.equal(tokenize.unescape("\\101\\102\\103"), "ABC", "should unescape octal sequences");
         test.equal(tokenize.unescape("\\x41\\x42\\X43"), "ABC", "should unescape hexadecimal sequences");
+        test.equal(tokenize.unescape("\\u00e9 \\U0001F600"), "é 😀", "should unescape Unicode code points");
+        test.equal(tokenize.unescape("\\uD83D\\uDE00"), "😀", "should join a UTF-16 surrogate pair");
         test.equal(tokenize.unescape("\\1x\\12x\\123x\\x1x\\x12x"), "\x01x\nxSx\x01x\x12x", "should consume bounded numeric escapes");
         test.end();
     });
@@ -26,6 +28,10 @@ tape.test("tokenize", function(test) {
     var escapedDefault = protobuf.parse("syntax = \"proto2\"; message M { optional string value = 1 [default = \"default<>\\'\\\"abc\\101\\x42\"]; }")
         .root.lookupType("M").fields.value.options.default;
     test.equal(escapedDefault, "default<>'\"abcAB", "should preserve escaped string defaults");
+
+    var unicodeDefault = protobuf.parse(String.raw`syntax = "proto2"; message M { optional string value = 1 [default = "caf\u00e9 \U0001F600"]; }`)
+        .root.lookupType("M").decode(new Uint8Array(0)).value;
+    test.equal(unicodeDefault, "café 😀", "should preserve Unicode escapes in string defaults");
 
     var tn = tokenize("message Test {}");
     test.throws(function() {
