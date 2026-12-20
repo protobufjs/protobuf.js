@@ -82,7 +82,10 @@ function bundle(options) {
                 }))
             )
             .pipe(header(license, {
-                date: (new Date()).toUTCString().replace("GMT", "UTC").toLowerCase(),
+                date: (process.env.SOURCE_DATE_EPOCH && /^\d+$/.test(process.env.SOURCE_DATE_EPOCH)
+                    ? new Date(Number(process.env.SOURCE_DATE_EPOCH) * 1000)
+                    : new Date()
+                ).toUTCString().replace("GMT", "UTC").toLowerCase(),
                 version: pkg.version
             }))
     .pipe(sourcemaps.write(".", { sourceRoot: "" }))
