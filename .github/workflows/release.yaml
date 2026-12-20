@@ -45,7 +45,7 @@ jobs:
 
       - name: Build
         if: ${{ steps.release.outputs.releases_created == 'true' }}
-        run: npm run build
+        run: SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" npm run build
 
       - name: Test
         if: ${{ steps.release.outputs.releases_created == 'true' }}
