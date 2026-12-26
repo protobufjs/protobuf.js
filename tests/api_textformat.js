@@ -317,3 +317,24 @@ tape.test("textformat - optionally formats unknown fields", function(test) {
     }
     test.end();
 });
+
+tape.test("textformat - formats decoded 64 bit map keys as integers", function(test) {
+    var Keys = protobuf.parse("syntax = \"proto3\"; message M { map<int64, int32> a = 1; map<uint64, int32> b = 2; map<sint64, int32> c = 3; map<fixed64, int32> d = 4; map<sfixed64, int32> e = 5; }").root.lookupType("M"),
+        input = {
+            a: { "-9223372036854775808": 1 },
+            b: { "18446744073709551615": 2 },
+            c: { "-1": 3 },
+            d: { "9007199254740993": 4 },
+            e: { "5": 5 }
+        },
+        expected = "a {\n  key: -9223372036854775808\n  value: 1\n}\n" +
+            "b {\n  key: 18446744073709551615\n  value: 2\n}\n" +
+            "c {\n  key: -1\n  value: 3\n}\n" +
+            "d {\n  key: 9007199254740993\n  value: 4\n}\n" +
+            "e {\n  key: 5\n  value: 5\n}",
+        decoded = Keys.decode(Keys.encode(Keys.fromObject(input)).finish());
+
+    test.equal(Keys.toText(decoded), expected, "writes decimal keys");
+    test.same(Keys.toObject(Keys.fromText(Keys.toText(decoded))), Keys.toObject(decoded), "round trips");
+    test.end();
+});
