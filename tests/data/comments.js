@@ -5,7 +5,7 @@ var $protobuf = require("../../minimal");
 
 // Common aliases
 var $Reader = $protobuf.Reader, $Writer = $protobuf.Writer, $util = $protobuf.util;
-var $Object = $util.global.Object, $undefined = $util.global.undefined, $Error = $util.global.Error, $RangeError = $util.global.RangeError, $TypeError = $util.global.TypeError, $String = $util.global.String, $Number = $util.global.Number, $Boolean = $util.global.Boolean;
+var $Object = $util.global.Object, $undefined = $util.global.undefined, $Error = $util.global.Error, $Uint8Array = $util.global.Uint8Array, $RangeError = $util.global.RangeError, $TypeError = $util.global.TypeError, $String = $util.global.String, $Number = $util.global.Number, $Boolean = $util.global.Boolean;
 
 // Exported root namespace
 var $root = $protobuf.roots["test_comments"] || ($protobuf.roots["test_comments"] = {});
@@ -116,7 +116,8 @@ $root.Test1 = (function() {
             writer.uint32(/* id 3, wireType 0 =*/24).bool(message.field3);
         if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
             for (var i = 0; i < message.$unknowns.length; ++i)
-                writer.raw(message.$unknowns[i]);
+                if (message.$unknowns[i] instanceof $Uint8Array)
+                    writer.raw(message.$unknowns[i]);
         return writer;
     };
 
@@ -417,7 +418,8 @@ $root.Test2 = (function() {
             throw $Error("max depth exceeded");
         if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
             for (var i = 0; i < message.$unknowns.length; ++i)
-                writer.raw(message.$unknowns[i]);
+                if (message.$unknowns[i] instanceof $Uint8Array)
+                    writer.raw(message.$unknowns[i]);
         return writer;
     };
 

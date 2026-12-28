@@ -5,7 +5,7 @@ var $protobuf = require("../../../minimal");
 
 // Common aliases
 var $Reader = $protobuf.Reader, $Writer = $protobuf.Writer, $util = $protobuf.util;
-var $Object = $util.global.Object, $undefined = $util.global.undefined, $Error = $util.global.Error, $RangeError = $util.global.RangeError, $Array = $util.global.Array, $TypeError = $util.global.TypeError, $String = $util.global.String, $Number = $util.global.Number, $parseInt = $util.global.parseInt, $Boolean = $util.global.Boolean, $BigInt = $util.global.BigInt, $isFinite = $util.global.isFinite;
+var $Object = $util.global.Object, $undefined = $util.global.undefined, $Error = $util.global.Error, $Uint8Array = $util.global.Uint8Array, $RangeError = $util.global.RangeError, $Array = $util.global.Array, $TypeError = $util.global.TypeError, $String = $util.global.String, $Number = $util.global.Number, $parseInt = $util.global.parseInt, $Boolean = $util.global.Boolean, $BigInt = $util.global.BigInt, $isFinite = $util.global.isFinite;
 
 // Exported root namespace
 var $root = $protobuf.roots["test_vector_tile"] || ($protobuf.roots["test_vector_tile"] = {});
@@ -102,7 +102,8 @@ $root.vector_tile = (function() {
                     $root.vector_tile.Tile.Layer.encode(message.layers[i], writer.uint32(/* id 3, wireType 2 =*/26).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (var i = 0; i < message.$unknowns.length; ++i)
-                    writer.raw(message.$unknowns[i]);
+                    if (message.$unknowns[i] instanceof $Uint8Array)
+                        writer.raw(message.$unknowns[i]);
             return writer;
         };
 
@@ -473,7 +474,8 @@ $root.vector_tile = (function() {
                     writer.uint32(/* id 7, wireType 0 =*/56).bool(message.boolValue);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -912,7 +914,8 @@ $root.vector_tile = (function() {
                     writer.uint32(/* id 4, wireType 2 =*/34).uint32s(message.geometry);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -1373,7 +1376,8 @@ $root.vector_tile = (function() {
                 writer.uint32(/* id 15, wireType 0 =*/120).uint32(message.version);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 

@@ -235,3 +235,26 @@ tape.test("unknown fields - ignore nullish own unknown fields", function(test) {
     test.equal(Object.hasOwnProperty.call(restored, "futureBool"), false, "should ignore undefined unknown fields");
     test.end();
 });
+
+tape.test("unknown fields - only encode unknown fields that are byte buffers", function(test) {
+    var root = protobuf.parse(proto).root,
+        SimpleV1 = root.lookupType("SimpleV1"),
+        SimpleV2 = root.lookupType("SimpleV2");
+
+    // JSON input cannot carry a Uint8Array, so an own $unknowns of plain arrays or
+    // strings is untrusted wire data that must not reach the writer.
+    var payload = JSON.parse("{\"known\":1,\"$unknowns\":[[16,1]]}");
+    test.equal(SimpleV1.verify(payload), null, "should verify a plain object carrying unknown fields");
+
+    var restored = SimpleV2.decode(SimpleV1.encode(payload).finish());
+    test.equal(restored.known, 1, "should encode known fields");
+    test.equal(Object.hasOwnProperty.call(restored, "futureBool"), false, "should ignore array unknown fields");
+
+    restored = SimpleV2.decode(SimpleV1.encode(SimpleV1.create(payload)).finish());
+    test.equal(Object.hasOwnProperty.call(restored, "futureBool"), false, "should ignore array unknown fields passed through create");
+
+    restored = SimpleV2.decode(SimpleV1.encode({ known: 1, $unknowns: [ "EAE=" ] }).finish());
+    test.equal(restored.known, 1, "should encode known fields next to string unknown fields");
+    test.equal(Object.hasOwnProperty.call(restored, "futureBool"), false, "should ignore string unknown fields");
+    test.end();
+});
