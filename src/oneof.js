@@ -33,10 +33,6 @@ function OneOf(name, fieldNames, options, comment) {
     }
     ReflectionObject.call(this, name, options);
 
-    /* istanbul ignore if */
-    if (!(fieldNames === undefined || Array.isArray(fieldNames)))
-        throw TypeError("fieldNames must be an Array");
-
     /**
      * Field names that belong to this oneof.
      * @type {string[]}
