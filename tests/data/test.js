@@ -5,7 +5,7 @@ var $protobuf = require("../../minimal");
 
 // Common aliases
 var $Reader = $protobuf.Reader, $Writer = $protobuf.Writer, $util = $protobuf.util;
-var $Object = $util.global.Object, $undefined = $util.global.undefined, $Error = $util.global.Error, $RangeError = $util.global.RangeError, $TypeError = $util.global.TypeError, $String = $util.global.String, $Array = $util.global.Array, $Boolean = $util.global.Boolean, $parseInt = $util.global.parseInt, $Number = $util.global.Number, $BigInt = $util.global.BigInt, $isFinite = $util.global.isFinite;
+var $Object = $util.global.Object, $undefined = $util.global.undefined, $Error = $util.global.Error, $Uint8Array = $util.global.Uint8Array, $RangeError = $util.global.RangeError, $TypeError = $util.global.TypeError, $String = $util.global.String, $Array = $util.global.Array, $Boolean = $util.global.Boolean, $parseInt = $util.global.parseInt, $Number = $util.global.Number, $BigInt = $util.global.BigInt, $isFinite = $util.global.isFinite;
 
 // Exported root namespace
 var $root = $protobuf.roots["test_test"] || ($protobuf.roots["test_test"] = {});
@@ -98,7 +98,8 @@ $root.jspb = (function() {
                     throw $Error("max depth exceeded");
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -357,7 +358,8 @@ $root.jspb = (function() {
                     writer.uint32(/* id 1, wireType 0 =*/8).int32(message.outerEnum);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -671,7 +673,8 @@ $root.jspb = (function() {
                     writer.uint32(/* id 3, wireType 0 =*/24).bool(message.aBoolean);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -999,7 +1002,8 @@ $root.jspb = (function() {
                         writer.uint32(/* id 2, wireType 2 =*/18).string(message.aRepeatedString[i]);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -1329,7 +1333,8 @@ $root.jspb = (function() {
                 writer.uint32(/* id 4, wireType 2 =*/34).string(message["var"]);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -1694,7 +1699,8 @@ $root.jspb = (function() {
                         writer.uint32(/* id 5, wireType 2 =*/42).string(message.aRepeatedString[i]);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -2060,7 +2066,8 @@ $root.jspb = (function() {
                         writer.uint32(/* id 1, wireType 0 =*/8).int32(message.anInt);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -2391,7 +2398,8 @@ $root.jspb = (function() {
                     $root.jspb.test.Simple1.encode(message[".jspb.test.simple1"], writer.uint32(/* id 105, wireType 2 =*/842).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -2871,7 +2879,8 @@ $root.jspb = (function() {
                 writer.uint32(/* id 9, wireType 0 =*/72).bool(message.anOutOfOrderBool);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -3237,7 +3246,8 @@ $root.jspb = (function() {
                     writer.uint32(/* id 2, wireType 0 =*/16).int32(message.anInt);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -3501,7 +3511,8 @@ $root.jspb = (function() {
                     throw $Error("max depth exceeded");
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -3743,7 +3754,8 @@ $root.jspb = (function() {
                         writer.uint32(/* id 1, wireType 0 =*/8).int32(message.innerComplexField);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -4017,7 +4029,8 @@ $root.jspb = (function() {
                     writer.uint32(/* id 1, wireType 2 =*/10).string(message.ext1);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -4277,7 +4290,8 @@ $root.jspb = (function() {
                     throw $Error("max depth exceeded");
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -4577,7 +4591,8 @@ $root.jspb = (function() {
                     writer.uint32(/* id 8, wireType 2 =*/66).bytes(message.bytesField);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -5061,7 +5076,8 @@ $root.jspb = (function() {
                     writer.uint32(/* id 8, wireType 1 =*/65).double(message.defaultDoubleField);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -5527,7 +5543,8 @@ $root.jspb = (function() {
                     $root.jspb.test.CloneExtension.encode(message[".jspb.test.CloneExtension.extField"], writer.uint32(/* id 100, wireType 2 =*/802).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -5908,7 +5925,8 @@ $root.jspb = (function() {
                     writer.uint32(/* id 2, wireType 2 =*/18).string(message.ext);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -6256,7 +6274,8 @@ $root.jspb = (function() {
                     $root.jspb.test.Simple2.encode(message.optionalSimple, writer.uint32(/* id 8, wireType 2 =*/66).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -6689,7 +6708,8 @@ $root.jspb = (function() {
                             writer.uint32(/* id 2, wireType 0 =*/16).bool(message.someBool[i]);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -6995,7 +7015,8 @@ $root.jspb = (function() {
                     writer.uint32(/* id 1, wireType 2 =*/10).string(message.id);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -7266,7 +7287,8 @@ $root.jspb = (function() {
                     writer.uint32(/* id 1, wireType 2 =*/10).string(message.id);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -7537,7 +7559,8 @@ $root.jspb = (function() {
                     $root.jspb.test.TestGroup.MessageInGroup.NestedMessage.encode(message.id, writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -7812,7 +7835,8 @@ $root.jspb = (function() {
                             writer.uint32(/* id 1, wireType 2 =*/10).string(message.id);
                         if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                             for (var i = 0; i < message.$unknowns.length; ++i)
-                                writer.raw(message.$unknowns[i]);
+                                if (message.$unknowns[i] instanceof $Uint8Array)
+                                    writer.raw(message.$unknowns[i]);
                         return writer;
                     };
 
@@ -8085,7 +8109,8 @@ $root.jspb = (function() {
                     writer.uint32(/* id 1, wireType 0 =*/8).int32(message.id);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -8394,7 +8419,8 @@ $root.jspb = (function() {
                     $root.jspb.test.TestGroup.RepeatedGroup.encode(message.group, writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -8676,7 +8702,8 @@ $root.jspb = (function() {
                     writer.uint32(/* id 10, wireType 0 =*/80).int32(message[".jspb.test.TestReservedNamesExtension.foo"]);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -8951,7 +8978,8 @@ $root.jspb = (function() {
                     throw $Error("max depth exceeded");
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -9368,7 +9396,8 @@ $root.jspb = (function() {
                     writer.uint32(/* id 13, wireType 0 =*/104).int32(message.btwo);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -9846,7 +9875,8 @@ $root.jspb = (function() {
                     writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.data);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -10288,7 +10318,8 @@ $root.jspb = (function() {
                     }
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -11327,7 +11358,8 @@ $root.jspb = (function() {
                     writer.uint32(/* id 1, wireType 0 =*/8).int32(message.foo);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -11587,7 +11619,8 @@ $root.jspb = (function() {
                     throw $Error("max depth exceeded");
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -11818,7 +11851,8 @@ $root.jspb = (function() {
                         throw $Error("max depth exceeded");
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -12060,7 +12094,8 @@ $root.jspb = (function() {
                             writer.uint32(/* id 1, wireType 0 =*/8).int32(message.count);
                         if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                             for (var i = 0; i < message.$unknowns.length; ++i)
-                                writer.raw(message.$unknowns[i]);
+                                if (message.$unknowns[i] instanceof $Uint8Array)
+                                    writer.raw(message.$unknowns[i]);
                         return writer;
                     };
 
@@ -12363,7 +12398,8 @@ $root.google = (function() {
                         $root.google.protobuf.FileDescriptorProto.encode(message.file[i], writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -12846,7 +12882,8 @@ $root.google = (function() {
                         writer.uint32(/* id 15, wireType 2 =*/122).string(message.optionDependency[i]);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -13652,7 +13689,8 @@ $root.google = (function() {
                     writer.uint32(/* id 11, wireType 0 =*/88).int32(message.visibility);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -14262,7 +14300,8 @@ $root.google = (function() {
                         $root.google.protobuf.ExtensionRangeOptions.encode(message.options, writer.uint32(/* id 3, wireType 2 =*/26).fork(), _depth + 1).ldelim();
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -14578,7 +14617,8 @@ $root.google = (function() {
                         writer.uint32(/* id 2, wireType 0 =*/16).int32(message.end);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -14904,7 +14944,8 @@ $root.google = (function() {
                         $root.google.protobuf.UninterpretedOption.encode(message.uninterpretedOption[i], writer.uint32(/* id 999, wireType 2 =*/7994).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -15324,7 +15365,8 @@ $root.google = (function() {
                         writer.uint32(/* id 6, wireType 0 =*/48).bool(message.repeated);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -15779,7 +15821,8 @@ $root.google = (function() {
                     writer.uint32(/* id 17, wireType 0 =*/136).bool(message.proto3Optional);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -16394,7 +16437,8 @@ $root.google = (function() {
                     $root.google.protobuf.OneofOptions.encode(message.options, writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -16746,7 +16790,8 @@ $root.google = (function() {
                     writer.uint32(/* id 6, wireType 0 =*/48).int32(message.visibility);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -17180,7 +17225,8 @@ $root.google = (function() {
                         writer.uint32(/* id 2, wireType 0 =*/16).int32(message.end);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -17491,7 +17537,8 @@ $root.google = (function() {
                     $root.google.protobuf.EnumValueOptions.encode(message.options, writer.uint32(/* id 3, wireType 2 =*/26).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -17820,7 +17867,8 @@ $root.google = (function() {
                     $root.google.protobuf.ServiceOptions.encode(message.options, writer.uint32(/* id 3, wireType 2 =*/26).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -18200,7 +18248,8 @@ $root.google = (function() {
                     writer.uint32(/* id 6, wireType 0 =*/48).bool(message.serverStreaming);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -18769,7 +18818,8 @@ $root.google = (function() {
                         $root.google.protobuf.UninterpretedOption.encode(message.uninterpretedOption[i], writer.uint32(/* id 999, wireType 2 =*/7994).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -19455,7 +19505,8 @@ $root.google = (function() {
                         $root.google.protobuf.UninterpretedOption.encode(message.uninterpretedOption[i], writer.uint32(/* id 999, wireType 2 =*/7994).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -19985,7 +20036,8 @@ $root.google = (function() {
                         $root.google.protobuf.UninterpretedOption.encode(message.uninterpretedOption[i], writer.uint32(/* id 999, wireType 2 =*/7994).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -20747,7 +20799,8 @@ $root.google = (function() {
                         writer.uint32(/* id 3, wireType 0 =*/24).int32(message.edition);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -21136,7 +21189,8 @@ $root.google = (function() {
                         writer.uint32(/* id 4, wireType 0 =*/32).int32(message.editionRemoved);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -21676,7 +21730,8 @@ $root.google = (function() {
                         $root.google.protobuf.UninterpretedOption.encode(message.uninterpretedOption[i], writer.uint32(/* id 999, wireType 2 =*/7994).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -22038,7 +22093,8 @@ $root.google = (function() {
                     writer.uint32(/* id 42113038, wireType 2 =*/336904306).string(message[".jspb.test.IsExtension.simpleOption"]);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -22451,7 +22507,8 @@ $root.google = (function() {
                         $root.google.protobuf.UninterpretedOption.encode(message.uninterpretedOption[i], writer.uint32(/* id 999, wireType 2 =*/7994).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -22833,7 +22890,8 @@ $root.google = (function() {
                         $root.google.protobuf.UninterpretedOption.encode(message.uninterpretedOption[i], writer.uint32(/* id 999, wireType 2 =*/7994).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -23193,7 +23251,8 @@ $root.google = (function() {
                         $root.google.protobuf.UninterpretedOption.encode(message.uninterpretedOption[i], writer.uint32(/* id 999, wireType 2 =*/7994).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -23641,7 +23700,8 @@ $root.google = (function() {
                     writer.uint32(/* id 8, wireType 2 =*/66).string(message.aggregateValue);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -24064,7 +24124,8 @@ $root.google = (function() {
                     writer.uint32(/* id 2, wireType 0 =*/16).bool(message.isExtension);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -24432,7 +24493,8 @@ $root.google = (function() {
                     writer.uint32(/* id 8, wireType 0 =*/64).int32(message.defaultSymbolVisibility);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -25117,7 +25179,8 @@ $root.google = (function() {
                         throw $Error("max depth exceeded");
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -25409,7 +25472,8 @@ $root.google = (function() {
                     writer.uint32(/* id 5, wireType 0 =*/40).int32(message.maximumEdition);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -25888,7 +25952,8 @@ $root.google = (function() {
                         $root.google.protobuf.FeatureSet.encode(message.fixedFeatures, writer.uint32(/* id 5, wireType 2 =*/42).fork(), _depth + 1).ldelim();
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -26273,7 +26338,8 @@ $root.google = (function() {
                         $root.google.protobuf.SourceCodeInfo.Location.encode(message.location[i], writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -26608,7 +26674,8 @@ $root.google = (function() {
                             writer.uint32(/* id 6, wireType 2 =*/50).string(message.leadingDetachedComments[i]);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
@@ -26997,7 +27064,8 @@ $root.google = (function() {
                         $root.google.protobuf.GeneratedCodeInfo.Annotation.encode(message.annotation[i], writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (var i = 0; i < message.$unknowns.length; ++i)
-                        writer.raw(message.$unknowns[i]);
+                        if (message.$unknowns[i] instanceof $Uint8Array)
+                            writer.raw(message.$unknowns[i]);
                 return writer;
             };
 
@@ -27329,7 +27397,8 @@ $root.google = (function() {
                         writer.uint32(/* id 5, wireType 0 =*/40).int32(message.semantic);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (var i = 0; i < message.$unknowns.length; ++i)
-                            writer.raw(message.$unknowns[i]);
+                            if (message.$unknowns[i] instanceof $Uint8Array)
+                                writer.raw(message.$unknowns[i]);
                     return writer;
                 };
 
